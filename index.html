@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Messaging Opt-In Consent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #FAFAF8;
+            --surface: #FFFFFF;
+            --text: #1A1A1A;
+            --text-secondary: #5A5A5A;
+            --accent: #2563EB;
+            --accent-hover: #1D4ED8;
+            --border: #E5E5E0;
+            --success: #059669;
+            --radius: 12px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .page-header {
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 36px;
+        }
+
+        .page-header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .consent-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            max-width: 560px;
+            width: 100%;
+            padding: 36px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 24px rgba(0,0,0,0.03);
+        }
+
+        .org-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #F0F4FF;
+            border: 1px solid #DBEAFE;
+            border-radius: 8px;
+            padding: 8px 14px;
+            margin-bottom: 24px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .org-badge .icon {
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .org-badge .icon svg { width: 16px; height: 16px; }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .consent-description {
+            font-size: 0.938rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .consent-details {
+            background: #F7F7F5;
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+        }
+
+        .consent-details ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .consent-details li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .consent-details li .check {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            background: #DCFCE7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 1px;
+        }
+
+        .consent-details li .check svg { width: 12px; height: 12px; color: var(--success); }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 24px 0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .form-group input[type="tel"],
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 24px 0;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--accent);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        .checkbox-group label a {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            color: #FFFFFF;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .submit-btn:hover { background: var(--accent-hover); }
+        .submit-btn:active { transform: scale(0.99); }
+        .submit-btn:disabled {
+            background: #B0C4DE;
+            cursor: not-allowed;
+        }
+
+        .legal-footer {
+            margin-top: 20px;
+            font-size: 0.78rem;
+            color: #999;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .legal-footer a { color: #777; }
+
+        /* Success state */
+        .success-state {
+            display: none;
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .success-state.visible { display: block; }
+
+        .success-icon {
+            width: 64px;
+            height: 64px;
+            background: #DCFCE7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .success-icon svg { width: 32px; height: 32px; color: var(--success); }
+
+        .success-state h2 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .success-state p {
+            color: var(--text-secondary);
+            font-size: 0.938rem;
+        }
+
+        .form-state { display: block; }
+        .form-state.hidden { display: none; }
+
+        .timestamp {
+            text-align: center;
+            margin-top: 24px;
+            padding: 12px;
+            background: #F7F7F5;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 480px) {
+            .consent-card { padding: 24px 20px; }
+            .page-header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1>SMS Communications Consent</h1>
+        <p>Please review and provide your consent to receive text messages from our organization.</p>
+    </div>
+
+    <div class="consent-card">
+        <div class="org-badge">
+            <span class="icon">
+                <svg fill="none" stroke="white" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+            </span>
+            <!-- CUSTOMIZE: Replace with your organization name -->
+            [Your Organization Name]
+        </div>
+
+        <!-- Form State -->
+        <div class="form-state" id="formState">
+            <div class="section-title">What You're Consenting To</div>
+            <p class="consent-description">
+                By submitting this form, you are providing your express written consent to receive recurring
+                SMS/MMS text messages from <strong>[Your Organization Name]</strong> at the mobile phone
+                number you provide below. These messages may include:
+            </p>
+
+            <div class="consent-details">
+                <ul>
+                    <li>
+                        <span class="check"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                        <span>Appointment reminders and scheduling confirmations</span>
+                    </li>
+                    <li>
+                        <span class="check"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                        <span>Service updates and important notifications</span>
+                    </li>
+                    <li>
+                        <span class="check"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                        <span>Account alerts and transactional messages</span>
+                    </li>
+                    <li>
+                        <span class="check"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></span>
+                        <span>Promotional offers and marketing communications</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">Mobile Phone Number</label>
+                <input type="tel" id="phoneNumber" placeholder="(555) 123-4567" autocomplete="tel">
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="consentCheck">
+                <label for="consentCheck">
+                    I agree to receive recurring automated SMS/MMS messages from <strong>[Your Organization Name]</strong>
+                    at the number provided. I understand that consent is not a condition of purchase. Message &amp; data
+                    rates may apply. Message frequency varies. I can reply <strong>STOP</strong> to opt out or
+                    <strong>HELP</strong> for assistance at any time. I have reviewed the
+                    <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.
+                </label>
+            </div>
+
+            <button class="submit-btn" id="submitBtn" disabled>I Agree — Opt In to SMS Messages</button>
+
+            <p class="legal-footer">
+                Message &amp; data rates may apply. Message frequency varies. Reply STOP to cancel, HELP for help.
+                Consent is not required to make a purchase. View our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>.
+            </p>
+        </div>
+
+        <!-- Success State -->
+        <div class="success-state" id="successState">
+            <div class="success-icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h2>You're Opted In</h2>
+            <p>Thank you! You have successfully consented to receive SMS messages. You can opt out at any time by replying <strong>STOP</strong>.</p>
+            <div class="timestamp" id="timestamp"></div>
+        </div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('consentCheck');
+        const submitBtn = document.getElementById('submitBtn');
+        const formState = document.getElementById('formState');
+        const successState = document.getElementById('successState');
+        const nameInput = document.getElementById('fullName');
+        const phoneInput = document.getElementById('phoneNumber');
+
+        function validateForm() {
+            submitBtn.disabled = !(checkbox.checked && nameInput.value.trim() && phoneInput.value.trim());
+        }
+
+        checkbox.addEventListener('change', validateForm);
+        nameInput.addEventListener('input', validateForm);
+        phoneInput.addEventListener('input', validateForm);
+
+        // Phone number formatting
+        phoneInput.addEventListener('input', function(e) {
+            let val = e.target.value.replace(/\D/g, '');
+            if (val.length > 0) {
+                if (val.length <= 3) val = '(' + val;
+                else if (val.length <= 6) val = '(' + val.slice(0,3) + ') ' + val.slice(3);
+                else val = '(' + val.slice(0,3) + ') ' + val.slice(3,6) + '-' + val.slice(6,10);
+            }
+            e.target.value = val;
+        });
+
+        submitBtn.addEventListener('click', function() {
+            formState.classList.add('hidden');
+            successState.classList.add('visible');
+            const now = new Date();
+            document.getElementById('timestamp').textContent =
+                'Consent recorded on ' + now.toLocaleDateString('en-US', {
+                    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+                }) + ' at ' + now.toLocaleTimeString('en-US', {
+                    hour: '2-digit', minute: '2-digit', second: '2-digit'
+                });
+        });
+    </script>
+
+</body>
+</html>
